@@ -65,7 +65,7 @@ Las dependencias no se declaran en el proyecto: vienen de las bibliotecas global
 | `validadores/ValidarUsuarioNombre.java` | Igual que el anterior | `jakarta.faces.*` |
 | `validadores/ValidarUsuarioPsswd.java` | Igual que el anterior | `jakarta.faces.*` |
 
-Total: 8 de 15 clases tienen imports `javax.*` (25 imports). Las clases del modelo solo usan `java.sql`, `java.util` y `java.text`, que no cambian.
+Total: 8 de 14 clases tienen imports `javax.*` (30 imports). Las clases del modelo solo usan `java.sql`, `java.util` y `java.text`, que no cambian.
 
 ### Descriptores
 
