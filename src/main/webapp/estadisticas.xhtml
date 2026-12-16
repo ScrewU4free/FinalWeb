@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:c="jakarta.tags.core"
+      xmlns:f="jakarta.faces.core">
+    <ui:composition template="/WEB-INF/facelets/templates/plantilla.xhtml">
+        <ui:define name="cuerpo">
+            <div id="left">
+                <p><h:graphicImage url="/images/img51.jpg" class="img_l" /><h:outputText value="Estad&iacute;sticas" class=" span_cont"/><br /></p>
+                <p><h:outputText value="&nbsp;"/></p>
+                <p><h:outputText value="&nbsp;"/></p>
+                <p><br/><br/></p>
+                <div style="height:8px"></div>
+                <c:choose>
+                    <c:when test="${oIdentificado.administrador}">
+                        <h:panelGrid columns="3" width="650px" styleClass="tablaEstadistica">
+                            <h:panelGroup>
+                                <h:outputText value="Art&iacute;culos activos"/><br/>
+                                <h:outputText styleClass="txtDato" value="#{oEstadisticas.estadistica.totalArticulos}"/>
+                            </h:panelGroup>
+                            <h:panelGroup>
+                                <h:outputText value="Dados de baja"/><br/>
+                                <h:outputText styleClass="txtDato" value="#{oEstadisticas.estadistica.totalBajas}"/>
+                            </h:panelGroup>
+                            <h:panelGroup>
+                                <h:outputText value="Existencias totales"/><br/>
+                                <h:outputText styleClass="txtDato" value="#{oEstadisticas.estadistica.totalExistencias}"/>
+                            </h:panelGroup>
+                            <h:panelGroup>
+                                <h:outputText value="Agotados"/><br/>
+                                <h:outputText styleClass="txtDato" value="#{oEstadisticas.estadistica.agotados}"/>
+                            </h:panelGroup>
+                            <h:panelGroup>
+                                <h:outputText value="Pr&oacute;ximos lanzamientos"/><br/>
+                                <h:outputText styleClass="txtDato" value="#{oEstadisticas.estadistica.proximos}"/>
+                            </h:panelGroup>
+                            <h:panelGroup>
+                                <h:outputText value="Valor del inventario"/><br/>
+                                <h:outputText styleClass="txtDato" value="#{oEstadisticas.estadistica.valorInventario}">
+                                    <f:convertNumber type="currency" currencySymbol="$"/>
+                                </h:outputText>
+                            </h:panelGroup>
+                        </h:panelGrid>
+                        <h3>Art&iacute;culos por categor&iacute;a</h3>
+                        <div class="grafica"><canvas id="graficaTipos"></canvas></div>
+                        <h3>Valor del inventario por categor&iacute;a</h3>
+                        <div class="grafica"><canvas id="graficaValor"></canvas></div>
+                        <h3>Existencias por art&iacute;culo</h3>
+                        <div class="grafica"><canvas id="graficaExistencias"></canvas></div>
+                        <script src="#{facesContext.externalContext.requestContextPath}/js/chart.umd.js"></script>
+                        <script type="text/javascript">
+                            //<![CDATA[
+                            var colores = ['#006CAD', '#4DA3D4', '#F39C12', '#27AE60', '#8E44AD', '#C0392B'];
+                            var tipos = #{oEstadisticas.tiposJson};
+                            var nombres = #{oEstadisticas.nombresJson};
+                            var moneda = function(v) {
+                                return Number(v).toLocaleString('es-MX', {style:'currency', currency:'MXN'});
+                            };
+
+                            new Chart(document.getElementById('graficaTipos'), {
+                                type: 'doughnut',
+                                data: {
+                                    labels: tipos,
+                                    datasets: [{ data: #{oEstadisticas.articulosPorTipoJson}, backgroundColor: colores }]
+                                },
+                                options: { aspectRatio: 2, animation: false, plugins: { legend: { display: true } } }
+                            });
+
+                            new Chart(document.getElementById('graficaValor'), {
+                                type: 'bar',
+                                data: {
+                                    labels: tipos,
+                                    datasets: [{ label: 'Valor', data: #{oEstadisticas.valorPorTipoJson}, backgroundColor: colores[0] }]
+                                },
+                                options: {
+                                    animation: false,
+                                    plugins: {
+                                        legend: { display: false },
+                                        tooltip: { callbacks: { label: function(c) { return moneda(c.parsed.y); } } }
+                                    },
+                                    scales: { y: { ticks: { callback: function(v) { return moneda(v); } } } }
+                                }
+                            });
+
+                            new Chart(document.getElementById('graficaExistencias'), {
+                                type: 'bar',
+                                data: {
+                                    labels: nombres,
+                                    datasets: [{ label: 'Existencias', data: #{oEstadisticas.existenciasJson}, backgroundColor: colores[1] }]
+                                },
+                                options: {
+                                    indexAxis: 'y',
+                                    animation: false,
+                                    plugins: { legend: { display: false } }
+                                }
+                            });
+                            //]]>
+                        </script>
+                    </c:when>
+                    <c:otherwise>
+                        <h:outputText value="Secci&oacute;n restringida"/>
+                        <br/>
+                        <h:link value="Men&uacute; principal" outcome="index"/>
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </ui:define>
+    </ui:composition>
+</html>

@@ -1,0 +1,32 @@
+# Uso: docker compose up -d --build
+name: proyectouii
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tiendasw
+      POSTGRES_INITDB_ARGS: "-E LATIN1 --locale=C"
+    volumes:
+      - ./script/creacion.sql:/docker-entrypoint-initdb.d/01_creacion.sql:ro
+      - ./script/llenado.sql:/docker-entrypoint-initdb.d/02_llenado.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tiendasw"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tiendasw
+      DB_USER: usrtiendasw
+      DB_PASSWORD: usrtiendasw
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy

@@ -1,0 +1,50 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+dependency-reduced-pom.xml
+
+# Java
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# NetBeans
+nbproject/private/
+nbbuild/
+build/
+dist/
+nbdist/
+nb-configuration.xml
+nbactions.xml
+
+# IntelliJ
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# GlassFish / Payara local
+glassfish7/
+payara*/
+
+# Visual Paradigm
+*.vpp~*
+*.vpp.bak_*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Entorno
+.env
